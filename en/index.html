@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adriel Arancibia — Social Media & Content Specialist (Remote)</title>
+<meta name="description" content="Adriel Arancibia: bilingual Social Media & Content Specialist based in Argentina (GMT-3). Short-form video, multi-brand social media management and data-minded content strategy. Available for remote roles.">
+<meta property="og:title" content="Adriel Arancibia — Social Media & Content Specialist">
+<meta property="og:description" content="Bilingual (ES/EN) social media & short-form video for brands. Remote, GMT-3, full overlap with US hours.">
+<meta property="og:image" content="../assets/img/adriel.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#003AEB">
+<link rel="preload" href="../assets/fonts/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Bebas Neue';src:url(../assets/fonts/bebas-neue-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Barlow';src:url(../assets/fonts/barlow-latin-300-normal.woff2) format('woff2');font-weight:300;font-display:swap}
+@font-face{font-family:'Barlow';src:url(../assets/fonts/barlow-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Barlow';src:url(../assets/fonts/barlow-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Space Mono';src:url(../assets/fonts/space-mono-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+:root{--blue:#003AEB;--blue2:#002ED3;--lime:#D4FF3A;--cream:#F5F4F0;--line:#E2E1DC;--ink:#0A0A0A;--mid:#5F5F5F;--pad:clamp(16px,4.5vw,56px)}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--cream);color:var(--ink);font-family:'Barlow',system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+.mono{font-family:'Space Mono',monospace;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase}
+.display{font-family:'Bebas Neue',sans-serif;font-weight:400;line-height:.9}
+.wrap{padding-inline:var(--pad);max-width:1200px;margin-inline:auto}
+.ey{color:var(--blue);display:block;margin-bottom:16px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+nav{position:fixed;inset:0 0 auto 0;z-index:100;background:rgba(245,244,240,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(0,0,0,.06)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:1.45rem;letter-spacing:.08em;text-decoration:none}
+.logo b{color:var(--blue);font-weight:400}
+.nav-r{display:flex;gap:18px;align-items:center}
+.nav-r a.l{text-decoration:none;color:var(--mid)}
+.nav-r a.l:hover{color:var(--blue)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;padding:14px 22px;border:1.5px solid var(--ink);color:var(--ink);transition:background .25s,color .25s;white-space:nowrap}
+.btn:hover{background:var(--ink);color:var(--cream)}
+.btn.solid{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.solid:hover{background:var(--blue2)}
+.btn.lime{background:var(--lime);border-color:var(--lime);color:var(--ink)}
+.btn.lime:hover{background:#fff;border-color:#fff}
+.btn.sm{padding:10px 16px}
+@media(max-width:640px){.nav-r a.l{display:none}}
+
+/* HERO */
+.hero{padding-top:64px}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(28px,5vw,72px);align-items:center;padding-block:clamp(48px,8vw,104px)}
+.status{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#fff;padding:8px 14px;border-radius:100px;margin-bottom:26px}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--lime)}
+.hero h1{font-size:clamp(3.2rem,7.6vw,6.6rem)}
+.hero h1 em{font-style:normal;color:var(--blue)}
+.hero-sub{font-size:clamp(1.05rem,1.6vw,1.25rem);color:var(--mid);max-width:560px;margin:26px 0 30px;font-weight:300}
+.hero-sub strong{color:var(--ink);font-weight:500}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:30px}
+.facts span{border:1px solid var(--line);background:#fff;padding:7px 12px;border-radius:100px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.phone{position:relative;justify-self:center;width:min(100%,320px);aspect-ratio:9/16;border-radius:34px;background:var(--ink);padding:10px;box-shadow:0 30px 80px -20px rgba(0,58,235,.45)}
+.phone video,.phone img{width:100%;height:100%;object-fit:cover;border-radius:26px;background:#222}
+.phone .tag{position:absolute;left:-16px;bottom:48px;background:var(--lime);padding:8px 14px;transform:rotate(-4deg)}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr}.phone{width:min(76%,290px)}}
+
+section.s{padding-block:clamp(64px,9vw,120px)}
+.s-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,48px)}
+.s-title{font-size:clamp(2.8rem,7vw,5.6rem)}
+.s-title em{font-style:normal;color:var(--blue)}
+.s-lead{max-width:440px;color:var(--mid);font-weight:300}
+
+/* INTRO VIDEO */
+#intro-video{background:var(--ink);color:#fff}
+.iv-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,5vw,72px);align-items:center}
+.iv-frame{position:relative;aspect-ratio:16/9;background:repeating-linear-gradient(135deg,#151515 0 14px,#1b1b1b 14px 28px);border:1px solid rgba(255,255,255,.15);display:grid;place-items:center;overflow:hidden}
+.iv-frame video{width:100%;height:100%;object-fit:cover}
+.iv-frame .soon{text-align:center;color:rgba(255,255,255,.55);padding:24px}
+.iv-frame .soon b{display:block;font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:2rem;color:#fff;margin-bottom:6px}
+#intro-video .s-title em{color:var(--lime)}
+#intro-video p{color:rgba(255,255,255,.65);font-weight:300;margin-top:20px;max-width:460px}
+@media(max-width:860px){.iv-grid{grid-template-columns:1fr}}
+
+/* NUMBERS */
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.nums div{background:#fff;padding:clamp(20px,2.6vw,32px)}
+.nums b{display:block;font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(2.6rem,5vw,4rem);line-height:1;color:var(--blue)}
+.nums span{display:block;margin-top:8px;font-size:.95rem;color:var(--ink)}
+.nums small{display:block;margin-top:4px;color:var(--mid);font-size:.82rem}
+.note{color:var(--mid);font-size:.85rem;margin-top:14px;font-weight:300}
+@media(max-width:820px){.nums{grid-template-columns:1fr 1fr}}
+
+/* WORK */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+@media(max-width:560px){.vgrid{grid-template-columns:1fr 1fr;gap:10px}.vbody{padding:12px}}
+.vcard{background:#fff;border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
+.vcard:hover{transform:translateY(-4px);box-shadow:0 18px 40px -18px rgba(0,0,0,.25)}
+.vmedia{position:relative;aspect-ratio:9/16;background:#151515;overflow:hidden;cursor:pointer;border:0;padding:0;width:100%;display:block}
+.vmedia video{width:100%;height:100%;object-fit:cover}
+.vmedia .play{position:absolute;left:14px;bottom:14px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center}
+.vmedia .play svg{width:15px;height:15px;margin-left:3px;fill:var(--ink)}
+.vbody{padding:16px;display:flex;flex-direction:column;gap:6px}
+.vbody .cl{color:var(--blue)}
+.vbody h3{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:1.45rem;line-height:1}
+.vbody p{font-size:.9rem;color:var(--mid);line-height:1.5}
+
+/* SKILLS */
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.col{background:var(--ink);color:#fff;padding:clamp(22px,3vw,32px)}
+.col h3{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:2rem;line-height:1;margin-bottom:14px}
+.col ul{list-style:none;display:grid;gap:10px}
+.col li{position:relative;padding-left:16px;color:rgba(255,255,255,.82);font-weight:300}
+.col li::before{content:'';position:absolute;left:0;top:.62em;width:6px;height:6px;background:var(--lime)}
+@media(max-width:860px){.cols{grid-template-columns:1fr}}
+
+/* ABOUT */
+.about{display:grid;grid-template-columns:.7fr 1.3fr;gap:clamp(28px,5vw,80px);align-items:start}
+.about img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.about p{color:var(--mid);font-weight:300;margin-bottom:14px;font-size:1.05rem}
+.about p strong{color:var(--ink);font-weight:500}
+.kit{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:28px}
+.kit div{background:var(--cream);padding:16px}
+.kit .mono{color:var(--blue);display:block;margin-bottom:6px}
+.kit p{font-size:.92rem;margin:0;color:var(--ink);font-weight:400}
+@media(max-width:860px){.about{grid-template-columns:1fr}.about img{max-width:360px}}
+
+/* CONTACT */
+#contact{background:var(--blue);color:#fff}
+.c-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,80px);align-items:end}
+.c-title{font-size:clamp(3.2rem,8vw,6.6rem)}
+.c-title em{font-style:normal;color:var(--lime)}
+.c-lead{color:rgba(255,255,255,.8);font-weight:300;margin-top:20px;max-width:460px;font-size:1.05rem}
+.c-links{display:grid;gap:12px}
+.c-links a{display:flex;justify-content:space-between;align-items:center;text-decoration:none;border:1px solid rgba(255,255,255,.35);padding:20px 22px;transition:background .25s,color .25s}
+.c-links a:hover{background:#fff;color:var(--blue)}
+.c-links .t{font-family:'Bebas Neue',sans-serif;font-size:1.7rem;line-height:1}
+@media(max-width:860px){.c-grid{grid-template-columns:1fr}}
+footer{background:var(--ink);color:rgba(255,255,255,.4)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:22px}
+
+#lb{position:fixed;inset:0;z-index:200;background:rgba(10,10,10,.94);display:none;align-items:center;justify-content:center;padding:20px}
+#lb.on{display:flex}
+#lb video{height:min(86svh,760px);aspect-ratio:9/16;background:#000;max-width:100%;object-fit:contain}
+#lb .x{position:absolute;top:16px;right:16px;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-size:1.4rem;cursor:pointer}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a href="#top" class="logo">ADRIEL<b>.</b>ARANCIBIA</a>
+    <div class="nav-r mono">
+      <a class="l" href="#work">Work</a>
+      <a class="l" href="#about">About</a>
+      <a class="l" href="../">ES</a>
+      <a href="#contact" class="btn solid sm mono">Hire me</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="status mono"><i></i>Open to remote roles · Full-time or part-time</span>
+      <h1 class="display">Social media &amp;<br>content that<br><em>drives results.</em></h1>
+      <p class="hero-sub">I'm <strong>Adriel Arancibia</strong>, a bilingual social media and content specialist from Argentina. For 4 years I've run <strong>Instagram and TikTok for several brands at the same time</strong>: strategy, short-form video, copy and community management, with a data mindset behind every post.</p>
+      <div class="facts mono">
+        <span>GMT-3 · Overlaps US hours</span>
+        <span>Spanish native · English B2</span>
+        <span>Available immediately</span>
+      </div>
+      <div class="ctas">
+        <a href="#contact" class="btn solid mono">Get in touch</a>
+        <a href="#work" class="btn mono">See my work ↓</a>
+      </div>
+    </div>
+    <div class="phone" aria-label="Showreel">
+      <video id="reel" src="../assets/video/showreel.mp4" poster="../assets/video/showreel.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Adriel Arancibia showreel"></video>
+      <span class="tag mono">Showreel 2026</span>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- INTRO VIDEO: put the file in assets/video/intro-en.mp4 and set INTRO_VIDEO below -->
+<section class="s" id="intro-video">
+  <div class="wrap iv-grid">
+    <div>
+      <span class="ey mono" style="color:var(--lime)">01 — Meet me</span>
+      <h2 class="display s-title">90 seconds<br><em>about me.</em></h2>
+      <p>Who I am, how I work with brands and what I can bring to your team.</p>
+    </div>
+    <div class="iv-frame" id="ivframe">
+      <div class="soon mono"><b>Video coming soon</b>Intro video in English</div>
+    </div>
+  </div>
+</section>
+
+<!-- NUMBERS -->
+<section class="s wrap" id="results">
+  <div class="s-head">
+    <div>
+      <span class="ey mono">02 — Results</span>
+      <h2 class="display s-title">Numbers,<br><em>not promises.</em></h2>
+    </div>
+    <p class="s-lead">My flagship account is MariaTours, a travel agency where I run stories, reels and community management.</p>
+  </div>
+  <div class="nums">
+    <div><b>720K+</b><span>Views</span><small>+60.6% vs. previous period</small></div>
+    <div><b>106K+</b><span>Accounts reached</span><small>+48.4% vs. previous period</small></div>
+    <div><b>+596</b><span>Net new followers</span><small>In 3 months</small></div>
+    <div><b>7</b><span>Reels a month</span><small>Across 4 active brands</small></div>
+  </div>
+  <p class="note">MariaTours Instagram account, Sep–Nov 2026 (Instagram Insights). Feed planning on this account is shared with a strategy colleague.</p>
+</section>
+
+<!-- WORK -->
+<section class="s wrap" id="work" style="padding-top:0">
+  <div class="s-head">
+    <div>
+      <span class="ey mono">03 — Selected work</span>
+      <h2 class="display s-title">Short-form<br><em>video.</em></h2>
+    </div>
+    <p class="s-lead">Concept, script, shooting and editing. Content is in Spanish for Argentine brands. Tap any video to watch it with sound.</p>
+  </div>
+  <div class="vgrid" id="vgrid"></div>
+</section>
+
+<!-- SKILLS -->
+<section class="s wrap" style="padding-top:0">
+  <div class="s-head">
+    <div>
+      <span class="ey mono">04 — What I do</span>
+      <h2 class="display s-title">How I can<br><em>help your team.</em></h2>
+    </div>
+  </div>
+  <div class="cols">
+    <div class="col"><h3>Social media management</h3><ul>
+      <li>Monthly content calendars for several brands at once</li>
+      <li>Instagram &amp; TikTok: feed, reels and stories</li>
+      <li>Community management: comments and DMs in each brand's voice</li>
+      <li>Reading Insights to adjust the strategy</li>
+    </ul></div>
+    <div class="col"><h3>Content production</h3><ul>
+      <li>Short-form video: scripts, shooting, editing</li>
+      <li>UGC and on-camera content</li>
+      <li>Product photography</li>
+      <li>Ad creatives for Meta campaigns</li>
+    </ul></div>
+    <div class="col"><h3>AI-powered workflow</h3><ul>
+      <li>Generative AI for video and images (Veo, Kling, Firefly, Gemini)</li>
+      <li>AI assistants for research, ideas and scripts</li>
+      <li>Organized systems in Notion and Google Workspace</li>
+      <li>Bilingual: Spanish-speaking audiences are my home turf</li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="s wrap" id="about" style="padding-top:0">
+  <div class="about">
+    <img src="../assets/img/adriel.jpg" alt="Portrait of Adriel Arancibia" loading="lazy">
+    <div>
+      <span class="ey mono">05 — About</span>
+      <h2 class="display s-title" style="margin-bottom:24px">Creative with<br><em>a business mind.</em></h2>
+      <p>I'm finishing a <strong>Bachelor's degree in Information Management (Universidad Nacional de Rafaela)</strong>, so I treat content as a business tool: every piece has a goal and a number to watch.</p>
+      <p>I've worked independently since 2023 with brands in tourism, consumer goods, construction, food and events. I did an <strong>exchange semester in Colombia</strong> focused on marketing and digital business, and in 2026 I was a <strong>teaching assistant in Marketing Fundamentals</strong> at my university.</p>
+      <p>I work remotely every day with clients, so async communication, deadlines and self-management are part of my routine.</p>
+      <div class="kit">
+        <div><span class="mono">Platforms</span><p>Instagram, TikTok, Meta Business Suite</p></div>
+        <div><span class="mono">Editing</span><p>CapCut, Adobe Suite</p></div>
+        <div><span class="mono">AI tools</span><p>Veo, Kling, Firefly, Gemini, Claude</p></div>
+        <div><span class="mono">Workflow</span><p>Notion, Google Workspace</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<section class="s" id="contact">
+  <div class="wrap c-grid">
+    <div>
+      <span class="ey mono" style="color:var(--lime)">06 — Contact</span>
+      <h2 class="display c-title">Let's work<br><em>together.</em></h2>
+      <p class="c-lead">I reply within 24 hours. Happy to do a paid or short test task so you can see how I work.</p>
+    </div>
+    <div class="c-links">
+      <a id="mail" href="#"><span><span class="mono" style="display:block;opacity:.7;margin-bottom:6px">Email</span><span class="t" id="mailtxt"></span></span><span>↗</span></a>
+      <a href="https://www.linkedin.com/in/adriel-arancibia-aa11a61a8/" target="_blank" rel="noopener"><span><span class="mono" style="display:block;opacity:.7;margin-bottom:6px">LinkedIn</span><span class="t">Adriel Arancibia</span></span><span>↗</span></a>
+      <a id="cv" href="#" target="_blank" rel="noopener"><span><span class="mono" style="display:block;opacity:.7;margin-bottom:6px">Resume</span><span class="t">Download CV (PDF)</span></span><span>↓</span></a>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap mono"><span>© 2026 Adriel Arancibia</span><span>Rafaela, Argentina · GMT-3</span></div></footer>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="Video player">
+  <button class="x" id="lbx" aria-label="Close">×</button>
+  <video id="lbv" controls playsinline></video>
+</div>
+
+<script>
+/* ==================== SETTINGS — edit only this part ==================== */
+const EMAIL = 'arancibiaadriel@gmail.com';
+const INTRO_VIDEO = '';   // when it's ready: '../assets/video/intro-en.mp4'
+const CV_PDF = '';        // when it's ready: '../assets/cv/Adriel-Arancibia-CV-EN.pdf' (empty = the button is hidden)
+const V = '../assets/video/';
+const VIDEOS = [
+  { brand:'MariaTours', src:V+'mariatours-1.mp4', poster:V+'mariatours-1.jpg', title:'Group trip to Europe', desc:'Sales reel with a "comment INFO" call to action that turns views into DMs and inquiries.' },
+  { brand:'MariaTours', src:V+'ugc-1.mp4', poster:V+'ugc-1.jpg', title:'Diving in San Andrés', desc:'First-person destination content (UGC) designed to make people want to book.' },
+  { brand:'MariaTours', src:V+'mariatours-2.mp4', poster:V+'mariatours-2.jpg', title:'Meet the team', desc:'A trend adapted to humanize the agency: real people, names and roles.' },
+  { brand:'San Carlos', src:V+'san-carlos-1.mp4', poster:V+'san-carlos-1.jpg', title:'How to change the water jug', desc:'Product-in-use tutorial: solves a real customer question without a hard sell.' },
+  { brand:'IRONBLOCK', src:V+'ironblock-1.mp4', poster:V+'ironblock-1.jpg', title:'From crane to cabin', desc:'Real installation of a container home with key benefits on screen and a CTA to inquire.' },
+  { brand:'MD Publicidades', src:V+'md-1.mp4', poster:V+'md-1.jpg', title:'Behind the scenes of an event', desc:'From setup to show: the work nobody sees, for an advertising and events agency.' },
+  { brand:'Guemi', src:V+'guemi-2.mp4', poster:V+'guemi-2.jpg', title:'Behind the bar', desc:'Café lifestyle content: baristas, pastries and latte art.' },
+  { brand:'Amano Bakery', src:V+'ugc-3.mp4', poster:V+'ugc-3.jpg', title:'Specialty coffee review', desc:'On-camera food review told like a friend would tell it.' },
+];
+/* ======================================================================== */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+$('#mail').href='mailto:'+EMAIL+'?subject='+encodeURIComponent('Opportunity for Adriel');
+$('#mailtxt').textContent=EMAIL;
+if(CV_PDF){$('#cv').href=CV_PDF;}else{$('#cv').remove();}
+if(INTRO_VIDEO){$('#ivframe').innerHTML=`<video src="${esc(INTRO_VIDEO)}" controls playsinline preload="metadata"></video>`;}
+const g=$('#vgrid');
+g.innerHTML=VIDEOS.map((v,i)=>`<article class="vcard"><button class="vmedia" data-i="${i}" aria-label="Play: ${esc(v.title)}"><video data-src="${esc(v.src)}#t=0.5" poster="${esc(v.poster)}" muted loop playsinline preload="none"></video><span class="play"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></span></button><div class="vbody"><span class="cl mono">${esc(v.brand)}</span><h3>${esc(v.title)}</h3><p>${esc(v.desc)}</p></div></article>`).join('');
+const io=new IntersectionObserver(es=>es.forEach(en=>{const vid=en.target;if(en.isIntersecting){if(!vid.src){vid.src=vid.dataset.src;}if(!matchMedia('(prefers-reduced-motion:reduce)').matches)vid.play().catch(()=>{});}else vid.pause();}),{rootMargin:'200px 0px',threshold:.25});
+g.querySelectorAll('video').forEach(v=>io.observe(v));
+const lb=$('#lb'),lbv=$('#lbv');
+g.addEventListener('click',e=>{const b=e.target.closest('.vmedia');if(!b)return;lbv.src=VIDEOS[+b.dataset.i].src;lb.classList.add('on');document.body.style.overflow='hidden';lbv.play().catch(()=>{});});
+function closeLB(){lbv.pause();lbv.removeAttribute('src');lbv.load();lb.classList.remove('on');document.body.style.overflow='';}
+$('#lbx').onclick=closeLB;lb.addEventListener('click',e=>{if(e.target===lb)closeLB();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('on'))closeLB();});
+$('#reel').addEventListener('error',function(){const img=document.createElement('img');img.src=this.poster;img.alt='';this.replaceWith(img);},true);
+</script>
+</body>
+</html>
