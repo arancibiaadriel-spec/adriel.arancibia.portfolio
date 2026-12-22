@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Caso: rediseño de un proceso de gestión | Adriel Arancibia</title>
+<meta name="description" content="Cómo relevamos un proceso universitario de 22 actividades y diseñamos una versión trazable: puntos críticos, requerimientos y plan de implementación.">
+<meta name="theme-color" content="#003AEB">
+<style>
+@font-face{font-family:'Bebas Neue';src:url(../assets/fonts/bebas-neue-latin-400-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Barlow';src:url(../assets/fonts/barlow-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Barlow';src:url(../assets/fonts/barlow-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Space Mono';src:url(../assets/fonts/space-mono-latin-400-normal.woff2) format('woff2');font-display:swap}
+:root{--blue:#003AEB;--lime:#D4FF3A;--cream:#F5F4F0;--line:#E2E1DC;--ink:#0A0A0A;--mid:#555;--pad:clamp(16px,4.5vw,56px)}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;min-width:0}
+body{background:var(--cream);color:var(--ink);font:400 17px/1.6 'Barlow',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}strong{font-weight:600}
+.mono{font-family:'Space Mono',monospace;font-size:.78rem;letter-spacing:.04em}
+.wrap{padding-inline:var(--pad);max-width:1200px;margin-inline:auto}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+h1,h2,h3{font-family:'Bebas Neue',sans-serif;font-weight:400;line-height:.95}
+h1{font-size:clamp(3rem,8vw,6.4rem);max-width:12ch}h1 em{font-style:normal;color:var(--lime)}
+h2{font-size:clamp(2.3rem,5vw,3.8rem);margin-bottom:18px;max-width:20ch}h3{font-size:1.6rem}
+nav{background:var(--cream);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:16px}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:1.45rem;letter-spacing:.06em;text-decoration:none}.logo b{color:var(--blue);font-weight:400}
+nav .r{display:flex;gap:18px}nav .r a{padding:12px 0}
+.hero{background:var(--blue);color:#fff;padding-block:clamp(44px,7vw,88px)}
+.hero p{max-width:620px;font-size:1.2rem;margin-top:22px}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:44px;border-top:1px solid rgba(255,255,255,.35);padding-top:24px}
+.nums b{display:block;font:400 clamp(3rem,6vw,4.8rem)/.9 'Bebas Neue',sans-serif;color:var(--lime)}
+section{padding-block:clamp(48px,7vw,88px)}section+section{border-top:1px solid var(--line)}
+.lead{max-width:680px;color:var(--mid)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px)}
+.two ul{list-style:none;display:grid;gap:14px}.two li{padding-left:20px;position:relative}
+.two li::before{content:'';position:absolute;left:0;top:.6em;width:8px;height:8px;background:var(--blue)}
+.map{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:34px;list-style:none}
+.map li{background:#fff;border:1px solid var(--line);display:flex;flex-direction:column}
+.map .h{background:var(--ink);color:#fff;padding:16px;min-height:112px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.map .h .mono{color:var(--lime)}.map p{padding:14px 16px;font-size:.98rem;line-height:1.45}
+.map .bad{margin-top:auto;background:#FFF1D6;color:#5b3a00}
+.map .ok{margin-top:auto;background:#EEF8D0;color:#33430a}
+.fix{margin-top:30px;border-top:2px solid var(--ink)}
+.fix div{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,4vw,56px);padding:16px 0;border-bottom:1px solid var(--line)}
+.fix .hd{font-weight:600}.fix span:first-child{color:var(--mid)}.fix .hd span:first-child{color:var(--ink)}
+.plan{display:grid;gap:10px;margin-top:30px}
+.plan div{display:grid;grid-template-columns:minmax(0,280px) 1fr;gap:20px;align-items:center}
+.plan i{display:block;font-style:normal;background:var(--blue);color:#fff;padding:9px 12px;white-space:nowrap}
+.plan .t{background:repeating-linear-gradient(90deg,transparent 0 calc(16.666% - 1px),var(--line) calc(16.666% - 1px) 16.666%)}
+.plan .d i{background:transparent;color:var(--blue);outline:2px dashed var(--blue);outline-offset:-2px;white-space:normal}
+.note{background:var(--ink);color:#fff}.note .lead{color:#cfcfcf}
+.btn{display:inline-block;margin:26px 10px 0 0;padding:15px 22px;background:var(--lime);color:var(--ink);text-decoration:none}
+.btn.o{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px #fff}
+@media(max-width:900px){.map{grid-template-columns:1fr}.map .h{min-height:0;flex-direction:row;align-items:baseline;justify-content:flex-start}.nums{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.two,.fix div{grid-template-columns:1fr;gap:6px}.two{gap:28px}.plan div{grid-template-columns:1fr;gap:4px}.fix .hd{display:none}.fix span:last-child::before{content:'→ ';color:var(--blue);font-weight:600}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="logo" href="../">ADRIEL<b>.</b>ARANCIBIA</a><div class="r mono"><a href="../">Volver al portfolio</a><a href="../en/process/">EN</a></div></div></nav>
+<header class="hero"><div class="wrap"><h1>De carpetas en papel a un proceso <em>que se puede seguir.</em></h1><p>Trabajo final de la Licenciatura en Administración y Gestión de la Información (2026), hecho en equipo de dos. Analizamos cómo una universidad pública gestiona sus convocatorias de proyectos y propusimos cómo ordenarlo.</p><div class="nums"><div><b>22</b>actividades relevadas</div><div><b>5</b>etapas</div><div><b>6</b>requerimientos definidos</div><div><b>5</b>fases de implementación</div></div></div></header>
+<main>
+<section><div class="wrap two"><div><h2>El problema</h2><p class="lead">La universidad financia proyectos con la comunidad, pero la gestión pasaba por formularios impresos, mails y carpetas compartidas que no se hablaban entre sí. No había un lugar único donde seguir el estado de cada proyecto.</p></div><div><h2>Cómo lo investigamos</h2><ul><li><strong>Entrevistas</strong> con quienes gestionan el proceso, para reconstruirlo paso a paso.</li><li><strong>Análisis de documentos y normativa</strong>, para contrastar lo que se hace con lo que está escrito.</li><li><strong>Encuesta</strong> al equipo de gestión: respondieron 4 de 8 personas, así que la usamos como orientación y no como prueba.</li><li><strong>Reunión de validación</strong> con los responsables, que confirmaron el circuito y los puntos críticos.</li></ul></div></div></section>
+<section><div class="wrap"><h2>Dónde se trababa</h2><p class="lead">Ordenamos las 22 actividades en cinco etapas y marcamos qué fallaba en cada una.</p><ol class="map"><li><div class="h"><h3>Definición</h3><span class="mono">Actividades 1 a 3</span></div><p>Presupuesto, reunión previa y bases.</p><p class="bad">Sin fecha fija ni monto establecido.</p></li><li><div class="h"><h3>Apertura</h3><span class="mono">Actividades 4 a 7</span></div><p>Expediente, aprobación y difusión.</p><p class="bad">Sin demoras, pero el trámite va en papel.</p></li><li><div class="h"><h3>Postulación</h3><span class="mono">Actividades 8 a 10</span></div><p>Consultas y presentación de proyectos.</p><p class="bad">El aval se pide a último momento.</p></li><li><div class="h"><h3>Evaluación</h3><span class="mono">Actividades 11 a 15</span></div><p>Puntajes, orden de mérito y resultados.</p><p class="ok">No se registraron demoras.</p></li><li><div class="h"><h3>Ejecución</h3><span class="mono">Actividades 16 a 22</span></div><p>Seguimiento, becas, cierre y certificados.</p><p class="bad">Consultas repetidas y certificados que se rearman a mano.</p></li></ol></div></section>
+<section><div class="wrap"><h2>Qué propusimos</h2><p class="lead">Cada requerimiento de la herramienta responde a un problema concreto. La falta de fecha y monto fijos quedó afuera: es una decisión institucional, no algo que resuelva un sistema.</p><div class="fix"><div class=hd><span>Problema detectado</span><span>Requerimiento</span></div><div><span>Expedientes en papel, sin estado visible</span><span>Expediente digital con seguimiento de estados</span></div><div><span>El aval llega a último momento</span><span>Aviso automático al decanato cuando empieza la carga del proyecto</span></div><div><span>Consultas que ya estaban respondidas en las bases</span><span>Repositorio único con reglamento, bases y formularios</span></div><div><span>Novedades perdidas entre mails y chats</span><span>Registro de comunicaciones dentro de cada proyecto</span></div><div><span>Becas con muchos pasos manuales</span><span>Formulario digital con un primer control de requisitos</span></div><div><span>Certificados que no siempre se conservan</span><span>Certificados digitales vinculados al perfil de cada docente</span></div></div></div></section>
+<section><div class="wrap"><h2>Cómo se pondría en marcha</h2><p class="lead">Un plan en cinco fases, con plazos estimados en meses.</p><div class="plan"><div><strong>Aprobación y preparación</strong><span class="t"><i style="margin-left:0.00%;width:16.67%">1 mes</i></span></div><div><strong>Configuración de la herramienta</strong><span class="t"><i style="margin-left:16.67%;width:50.00%">2 a 3 meses</i></span></div><div><strong>Carga inicial y capacitación</strong><span class="t"><i style="margin-left:66.67%;width:16.67%">1 mes</i></span></div><div><strong>Prueba piloto</strong><span class="t"><i style="margin-left:83.33%;width:16.67%">1 mes</i></span></div><div class=d><strong>Puesta en marcha</strong><span class="t"><i style="margin-left:0.00%;width:100.00%">Cuando abra la próxima convocatoria</i></span></div></div></div></section>
+</main>
+<section class="note"><div class="wrap"><h2>Hasta dónde llega</h2><p class="lead">Es una propuesta y no se implementó, así que no hay resultados para mostrar. Lo que dejó es un proceso documentado, un diagnóstico validado por quienes lo gestionan y un plan listo para evaluar. Es la misma forma de trabajar que llevo al marketing: entender el proceso, encontrar dónde se traba y definir cómo mejorarlo.</p><p class="mono" style="margin-top:22px;color:var(--lime)">Entrevistas · Encuesta · Mapeo de procesos en BPMN 2.0 · Requerimientos funcionales · Gantt</p><a class="btn" href="mailto:arancibiaadriel@gmail.com?subject=Oportunidad%20para%20Adriel">Escribime</a><a class="btn o" href="../">Ver más trabajos</a></div></section>
+</body>
+</html>

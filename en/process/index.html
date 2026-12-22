@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Case study: process redesign | Adriel Arancibia</title>
+<meta name="description" content="How we mapped a 22-step university process and designed a traceable version: critical points, requirements and implementation plan.">
+<meta name="theme-color" content="#003AEB">
+<style>
+@font-face{font-family:'Bebas Neue';src:url(../../assets/fonts/bebas-neue-latin-400-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Barlow';src:url(../../assets/fonts/barlow-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Barlow';src:url(../../assets/fonts/barlow-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Space Mono';src:url(../../assets/fonts/space-mono-latin-400-normal.woff2) format('woff2');font-display:swap}
+:root{--blue:#003AEB;--lime:#D4FF3A;--cream:#F5F4F0;--line:#E2E1DC;--ink:#0A0A0A;--mid:#555;--pad:clamp(16px,4.5vw,56px)}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;min-width:0}
+body{background:var(--cream);color:var(--ink);font:400 17px/1.6 'Barlow',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}strong{font-weight:600}
+.mono{font-family:'Space Mono',monospace;font-size:.78rem;letter-spacing:.04em}
+.wrap{padding-inline:var(--pad);max-width:1200px;margin-inline:auto}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+h1,h2,h3{font-family:'Bebas Neue',sans-serif;font-weight:400;line-height:.95}
+h1{font-size:clamp(3rem,8vw,6.4rem);max-width:12ch}h1 em{font-style:normal;color:var(--lime)}
+h2{font-size:clamp(2.3rem,5vw,3.8rem);margin-bottom:18px;max-width:20ch}h3{font-size:1.6rem}
+nav{background:var(--cream);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:16px}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:1.45rem;letter-spacing:.06em;text-decoration:none}.logo b{color:var(--blue);font-weight:400}
+nav .r{display:flex;gap:18px}nav .r a{padding:12px 0}
+.hero{background:var(--blue);color:#fff;padding-block:clamp(44px,7vw,88px)}
+.hero p{max-width:620px;font-size:1.2rem;margin-top:22px}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:44px;border-top:1px solid rgba(255,255,255,.35);padding-top:24px}
+.nums b{display:block;font:400 clamp(3rem,6vw,4.8rem)/.9 'Bebas Neue',sans-serif;color:var(--lime)}
+section{padding-block:clamp(48px,7vw,88px)}section+section{border-top:1px solid var(--line)}
+.lead{max-width:680px;color:var(--mid)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px)}
+.two ul{list-style:none;display:grid;gap:14px}.two li{padding-left:20px;position:relative}
+.two li::before{content:'';position:absolute;left:0;top:.6em;width:8px;height:8px;background:var(--blue)}
+.map{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:34px;list-style:none}
+.map li{background:#fff;border:1px solid var(--line);display:flex;flex-direction:column}
+.map .h{background:var(--ink);color:#fff;padding:16px;min-height:112px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.map .h .mono{color:var(--lime)}.map p{padding:14px 16px;font-size:.98rem;line-height:1.45}
+.map .bad{margin-top:auto;background:#FFF1D6;color:#5b3a00}
+.map .ok{margin-top:auto;background:#EEF8D0;color:#33430a}
+.fix{margin-top:30px;border-top:2px solid var(--ink)}
+.fix div{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,4vw,56px);padding:16px 0;border-bottom:1px solid var(--line)}
+.fix .hd{font-weight:600}.fix span:first-child{color:var(--mid)}.fix .hd span:first-child{color:var(--ink)}
+.plan{display:grid;gap:10px;margin-top:30px}
+.plan div{display:grid;grid-template-columns:minmax(0,280px) 1fr;gap:20px;align-items:center}
+.plan i{display:block;font-style:normal;background:var(--blue);color:#fff;padding:9px 12px;white-space:nowrap}
+.plan .t{background:repeating-linear-gradient(90deg,transparent 0 calc(16.666% - 1px),var(--line) calc(16.666% - 1px) 16.666%)}
+.plan .d i{background:transparent;color:var(--blue);outline:2px dashed var(--blue);outline-offset:-2px;white-space:normal}
+.note{background:var(--ink);color:#fff}.note .lead{color:#cfcfcf}
+.btn{display:inline-block;margin:26px 10px 0 0;padding:15px 22px;background:var(--lime);color:var(--ink);text-decoration:none}
+.btn.o{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px #fff}
+@media(max-width:900px){.map{grid-template-columns:1fr}.map .h{min-height:0;flex-direction:row;align-items:baseline;justify-content:flex-start}.nums{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.two,.fix div{grid-template-columns:1fr;gap:6px}.two{gap:28px}.plan div{grid-template-columns:1fr;gap:4px}.fix .hd{display:none}.fix span:last-child::before{content:'→ ';color:var(--blue);font-weight:600}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="logo" href="../">ADRIEL<b>.</b>ARANCIBIA</a><div class="r mono"><a href="../">Back to portfolio</a><a href="../../proceso/">ES</a></div></div></nav>
+<header class="hero"><div class="wrap"><h1>From paper folders to a process <em>you can track.</em></h1><p>Final project for my Bachelor’s Degree in Information Administration and Management (2026), done in a team of two. We studied how a public university runs its project funding calls and proposed a better way to organize them.</p><div class="nums"><div><b>22</b>activities mapped</div><div><b>5</b>stages</div><div><b>6</b>requirements defined</div><div><b>5</b>implementation phases</div></div></div></header>
+<main>
+<section><div class="wrap two"><div><h2>The problem</h2><p class="lead">The university funds community projects, but the work ran through printed forms, emails and shared folders that didn’t connect. There was no single place to follow the status of each project.</p></div><div><h2>How we researched it</h2><ul><li><strong>Interviews</strong> with the people who run the process, to rebuild it step by step.</li><li><strong>Document and regulation review</strong>, to compare what is done with what is written.</li><li><strong>Survey</strong> of the management team: 4 of 8 people answered, so we used it as guidance, not as proof.</li><li><strong>Validation meeting</strong> with the process owners, who confirmed the workflow and its critical points.</li></ul></div></div></section>
+<section><div class="wrap"><h2>Where it got stuck</h2><p class="lead">We grouped the 22 activities into five stages and marked what was failing in each one.</p><ol class="map"><li><div class="h"><h3>Planning</h3><span class="mono">Activities 1 to 3</span></div><p>Budget, early meeting and call terms.</p><p class="bad">No fixed date or set budget.</p></li><li><div class="h"><h3>Opening</h3><span class="mono">Activities 4 to 7</span></div><p>File, approval and announcement.</p><p class="bad">No delays, but it all runs on paper.</p></li><li><div class="h"><h3>Submission</h3><span class="mono">Activities 8 to 10</span></div><p>Questions and project proposals.</p><p class="bad">Sign-off is requested at the last minute.</p></li><li><div class="h"><h3>Selection</h3><span class="mono">Activities 11 to 15</span></div><p>Scoring, ranking and results.</p><p class="ok">No delays reported.</p></li><li><div class="h"><h3>Execution</h3><span class="mono">Activities 16 to 22</span></div><p>Follow-up, grants, closing and certificates.</p><p class="bad">Repeated questions, and certificates rebuilt by hand.</p></li></ol></div></section>
+<section><div class="wrap"><h2>What we proposed</h2><p class="lead">Each requirement for the tool answers a specific problem. The missing fixed date and budget were left out: that is an institutional decision, not something a system can solve.</p><div class="fix"><div class=hd><span>Problem found</span><span>Requirement</span></div><div><span>Paper files with no visible status</span><span>Digital file with status tracking</span></div><div><span>Sign-off arrives at the last minute</span><span>Automatic notice to the dean’s office when a project is started</span></div><div><span>Questions already answered in the call terms</span><span>Single repository for rules, terms and forms</span></div><div><span>Updates lost across emails and chats</span><span>Communication log inside each project</span></div><div><span>Grants with many manual steps</span><span>Digital form with a first automatic eligibility check</span></div><div><span>Certificates that aren’t always kept</span><span>Digital certificates linked to each teacher’s profile</span></div></div></div></section>
+<section><div class="wrap"><h2>How it would roll out</h2><p class="lead">A five-phase plan, with estimated timing in months.</p><div class="plan"><div><strong>Approval and setup</strong><span class="t"><i style="margin-left:0.00%;width:16.67%">1 month</i></span></div><div><strong>Tool configuration</strong><span class="t"><i style="margin-left:16.67%;width:50.00%">2 to 3 months</i></span></div><div><strong>Data loading and training</strong><span class="t"><i style="margin-left:66.67%;width:16.67%">1 month</i></span></div><div><strong>Pilot</strong><span class="t"><i style="margin-left:83.33%;width:16.67%">1 month</i></span></div><div class=d><strong>Launch</strong><span class="t"><i style="margin-left:0.00%;width:100.00%">When the next funding call opens</i></span></div></div></div></section>
+</main>
+<section class="note"><div class="wrap"><h2>What it is, and isn’t</h2><p class="lead">This is a proposal and it was not implemented, so there are no results to show. What it left is a documented process, a diagnosis validated by the people who run it, and a plan ready to be assessed. I bring the same approach to marketing: understand the process, find where it gets stuck and define how to improve it.</p><p class="mono" style="margin-top:22px;color:var(--lime)">Interviews · Survey · BPMN 2.0 process mapping · Functional requirements · Gantt</p><a class="btn" href="mailto:arancibiaadriel@gmail.com?subject=Opportunity%20for%20Adriel">Get in touch</a><a class="btn o" href="../">See more work</a></div></section>
+</body>
+</html>
